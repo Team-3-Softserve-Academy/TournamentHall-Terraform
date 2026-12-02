@@ -9,6 +9,5 @@ terraform {
 }
 
 resource "aws_iam_group" "devops" {
-  name = "DevOps"
+  name = var.group_name
 }
-
