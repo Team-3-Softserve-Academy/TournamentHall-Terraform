@@ -1,4 +1,4 @@
-data "aws_iam_policy_document" "this" {
+data "aws_iam_policy_document" "ec2_assume_role" {
   statement {
     effect = "Allow"
 
@@ -11,17 +11,17 @@ data "aws_iam_policy_document" "this" {
   }
 }
 
-resource "aws_iam_role" "this" {
+resource "aws_iam_role" "ssm" {
   name               = "ssm-iam-role"
-  assume_role_policy = data.aws_iam_policy_document.this.json
+  assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
 }
 
-resource "aws_iam_instance_profile" "this" {
+resource "aws_iam_instance_profile" "ssm" {
   name = "ssm-instance-profile"
-  role = aws_iam_role.this.name
+  role = aws_iam_role.ssm.name
 }
 
-resource "aws_iam_role_policy_attachment" "this" {
-  role       = aws_iam_role.this.name
+resource "aws_iam_role_policy_attachment" "ssm_managed_instance_core" {
+  role       = aws_iam_role.ssm.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
