@@ -11,7 +11,7 @@ terraform {
   backend "s3" {
     bucket       = "tournament-hall-terraform-state"
     key          = "tournament-hall/env_setup/dev.tfstate"
-    region       = var.aws_region
+    region       = "us-east-1"
     encrypt      = true
     use_lockfile = true
   }
