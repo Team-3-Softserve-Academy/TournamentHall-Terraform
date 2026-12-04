@@ -1,3 +1,7 @@
+resource "aws_iam_group" "devops" {
+  name = var.group_name
+}
+
 data "aws_iam_policy_document" "user_ssm_access" {
   statement {
     sid    = "SSMDescribeAccess"
