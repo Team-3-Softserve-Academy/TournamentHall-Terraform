@@ -1,4 +1,4 @@
-resource "aws_vpc" "this" {
+resource "aws_vpc" "jenkins" {
   cidr_block = var.vpc_cidr
 
   enable_dns_support   = true
@@ -9,15 +9,15 @@ resource "aws_vpc" "this" {
   }
 }
 
-resource "aws_internet_gateway" "this" {
-  vpc_id = aws_vpc.this.id
+resource "aws_internet_gateway" "jenkins" {
+  vpc_id = aws_vpc.jenkins.id
 
   tags = {
     Name = "${var.name_prefix}-igw-${local.name_suffix}"
   }
 }
 
-resource "aws_eip" "this" {
+resource "aws_eip" "jenkins" {
   domain = "vpc"
 
   tags = {
@@ -25,11 +25,11 @@ resource "aws_eip" "this" {
   }
 }
 
-resource "aws_nat_gateway" "this" {
+resource "aws_nat_gateway" "jenkins" {
   subnet_id     = aws_subnet.public.id
-  allocation_id = aws_eip.this.id
+  allocation_id = aws_eip.jenkins.id
 
-  depends_on = [aws_internet_gateway.this]
+  depends_on = [aws_internet_gateway.jenkins]
 
   tags = {
     Name = "${var.name_prefix}-ngw-${local.name_suffix}"
@@ -37,7 +37,7 @@ resource "aws_nat_gateway" "this" {
 }
 
 resource "aws_subnet" "public" {
-  vpc_id = aws_vpc.this.id
+  vpc_id = aws_vpc.jenkins.id
 
   cidr_block        = var.public_subnet_cidr
   availability_zone = var.availability_zone
@@ -48,7 +48,7 @@ resource "aws_subnet" "public" {
 }
 
 resource "aws_subnet" "jenkins" {
-  vpc_id = aws_vpc.this.id
+  vpc_id = aws_vpc.jenkins.id
 
   cidr_block        = var.jenkins_subnet_cidr
   availability_zone = var.availability_zone

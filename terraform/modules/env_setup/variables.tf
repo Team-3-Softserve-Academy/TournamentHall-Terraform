@@ -8,6 +8,21 @@ variable "vpc_cidr" {
   type        = string
 }
 
+variable "jenkins_route_table_id" {
+  description = "ID of the Jenkins route table"
+  type        = string
+}
+
+variable "jenkins_vpc_id" {
+  description = "ID of the Jenkins VPC"
+  type        = string
+}
+
+variable "jenkins_vpc_cidr" {
+  description = "CIDR blokc of the Jenkins VPC"
+  type        = string
+}
+
 variable "name_prefix" {
   description = "Prefix added to each of the module's resources"
   type        = string
@@ -19,23 +34,23 @@ variable "environment" {
 }
 
 variable "frontend_subnets" {
-  description = "Map of frontend subnet CIDR blocks keyed by subnet name"
-  type        = map(string)
+  description = "CIDR blocks for frontend subnets"
+  type        = list(string)
 }
 
 variable "backend_subnets" {
-  description = "Map of backend subnet CIDR blocks keyed by subnet name"
-  type        = map(string)
+  description = "CIDR blocks for backend subnets"
+  type        = list(string)
 }
 
 variable "database_subnets" {
-  description = "Map of database subnet CIDR blocks keyed by subnet name"
-  type        = map(string)
+  description = "CIDR blocks for database subnets"
+  type        = list(string)
 }
 
 variable "consul_subnets" {
-  description = "Map of consul subnet CIDR blocks keyed by subnet name"
-  type        = map(string)
+  description = "CIDR blocks for Consul subnets"
+  type        = list(string)
 }
 
 variable "common_tags" {
