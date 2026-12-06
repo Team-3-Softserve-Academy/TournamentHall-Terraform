@@ -19,6 +19,13 @@ resource "aws_instance" "web" {
   }
 }
 
+resource "aws_eip_association" "web" {
+  count = length(aws_instance.web)
+
+  allocation_id = var.web_eip_allocation_ids[count.index]
+  instance_id   = aws_instance.web[count.index].id
+}
+
 resource "aws_instance" "application" {
   count = length(aws_subnet.backend)
 

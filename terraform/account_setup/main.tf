@@ -22,8 +22,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "Tournament-Hall"
-      ManagedBy = "Terraform"
+      Project   = "tournament-hall"
+      ManagedBy = "terraform"
     }
   }
 }

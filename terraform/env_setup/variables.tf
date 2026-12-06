@@ -13,6 +13,11 @@ variable "availability_zone" {
   type        = string
 }
 
+variable "web_eip_allocation_ids" {
+  description = "List of elastic IP allocation IDs for web instances"
+  type        = list(string)
+}
+
 variable "web_instance_ami_id" {
   description = "ID of the AMI image to use when launching web instances"
   type        = string

@@ -17,6 +17,7 @@ module "env_setup_dev" {
   jenkins_route_table_id    = data.terraform_remote_state.jenkins.outputs.jenkins_route_table_id
   jenkins_security_group_id = data.terraform_remote_state.jenkins.outputs.jenkins_security_group_id
 
+  web_eip_allocation_ids   = var.web_eip_allocation_ids
   web_instance_ami_id      = var.web_instance_ami_id
   app_instance_ami_id      = var.app_instance_ami_id
   database_instance_ami_id = var.database_instance_ami_id
