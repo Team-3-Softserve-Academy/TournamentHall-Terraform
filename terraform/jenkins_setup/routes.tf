@@ -1,9 +1,9 @@
 resource "aws_route_table" "jenkins" {
-  vpc_id = aws_vpc.this.id
+  vpc_id = aws_vpc.jenkins.id
 
   route {
     cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.this.id
+    nat_gateway_id = aws_nat_gateway.jenkins.id
   }
 
   tags = {
@@ -12,11 +12,11 @@ resource "aws_route_table" "jenkins" {
 }
 
 resource "aws_route_table" "public" {
-  vpc_id = aws_vpc.this.id
+  vpc_id = aws_vpc.jenkins.id
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.this.id
+    gateway_id = aws_internet_gateway.jenkins.id
   }
 
   tags = {
