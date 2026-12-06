@@ -9,9 +9,9 @@ terraform {
   }
 
   backend "s3" {
-    bucket       = "tournament-hall-terraform-state"
+    bucket       = "tournament-hall-tfstate"
     key          = "tournament-hall/account_setup.tfstate"
-    region       = "us-east-1"
+    region       = "eu-north-1"
     encrypt      = true
     use_lockfile = true
   }
