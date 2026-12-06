@@ -1,0 +1,7 @@
+name_prefix         = "tournament-hall"
+availability_zone   = "eu-north-1a"
+vpc_cidr            = "10.64.0.0/16"
+jenkins_subnet_cidr = "10.64.128.0/24"
+public_subnet_cidr  = "10.64.64.0/24"
+jenkins_ami_id      = "ami-00eb773ea82d0a913"
+aws_region          = "eu-north-1"
