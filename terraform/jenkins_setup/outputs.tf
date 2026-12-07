@@ -12,3 +12,8 @@ output "jenkins_route_table_id" {
   description = "ID of the Jenkins route table"
   value       = aws_route_table.jenkins.id
 }
+
+output "jenkins_security_group_id" {
+  description = "ID of the jenkins instance security group"
+  value       = aws_security_group.jenkins.id
+}
