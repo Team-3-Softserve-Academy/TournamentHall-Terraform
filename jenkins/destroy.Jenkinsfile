@@ -21,7 +21,7 @@ pipeline {
             steps {
                 script {
                     if (params.STACK != 'terraform/env_setup') { error 'Only env_setup folders can be destroyed' }
-                    if (!params.PLAN_ONLY && params.CONFIRM != params.ENVIRONMENT) { error 'CONFIRM does not match ENVIRONMENT' }
+                    if (!params.TEST &&params.CONFIRM != params.ENVIRONMENT) { error 'CONFIRM does not match ENVIRONMENT' }
                 }
                 dir(params.STACK) {
                     sh 'test -f "$VAR_FILE" || { echo "Missing $VAR_FILE"; exit 1; }'
