@@ -43,6 +43,10 @@ module "env_setup_dev" {
     "10.128.48.0/24"
   ]
 
+  consul_server_ips = [
+    "10.128.48.16"
+  ]
+
   common_tags = {
     Project   = "tournament-hall"
     ManagedBy = "terraform"

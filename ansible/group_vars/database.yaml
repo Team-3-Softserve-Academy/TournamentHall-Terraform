@@ -1,0 +1,6 @@
+service_port: 5432
+consul_client_service_name: database
+
+postgres_allowed_clients:
+  - "10.128.16.0/24"
+  - "10.128.17.0/24"

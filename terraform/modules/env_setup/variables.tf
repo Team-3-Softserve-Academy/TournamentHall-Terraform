@@ -53,6 +53,11 @@ variable "consul_subnets" {
   type        = list(string)
 }
 
+variable "consul_server_ips" {
+  description = "List of private IP addresses assigned to consul servers"
+  type        = list(string)
+}
+
 variable "web_eip_allocation_ids" {
   description = "List of elastic IP allocation IDs for web instances"
   type        = list(string)

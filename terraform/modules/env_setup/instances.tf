@@ -70,6 +70,7 @@ resource "aws_instance" "consul" {
   iam_instance_profile = local.ssm_instance_profile
 
   subnet_id         = aws_subnet.consul[count.index].id
+  private_ip        = var.consul_server_ips[count.index]
   availability_zone = var.availability_zone
 
   vpc_security_group_ids = [aws_security_group.internal.id]
