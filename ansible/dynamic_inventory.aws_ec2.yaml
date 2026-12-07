@@ -4,8 +4,8 @@ regions:
   - eu-north-1
 
 keyed_groups:
-- key: tags.Role
-  separator: ""
+  - key: tags.Role
+    separator: ""
 
 filters:
   instance-state-name: running

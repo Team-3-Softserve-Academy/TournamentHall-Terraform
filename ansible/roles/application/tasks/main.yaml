@@ -60,6 +60,14 @@
     mode: '0600'
   notify: Restart application
 
+- name: Deploy garage configuration
+  ansible.builtin.template:
+    src: garage.env.j2
+    dest: "{{ application_directory }}/.env.garage"
+    owner: "{{ application_user }}"
+    mode: '0600'
+  notify: Restart application
+
 - name: Wait for database DNS resolution
   ansible.builtin.command:
     cmd: "getent hosts {{ application_db_host }}"
