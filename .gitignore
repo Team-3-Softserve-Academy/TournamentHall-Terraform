@@ -25,6 +25,5 @@ terraform.rc
 tfplan
 
 # Sensitive files
-*.pem
 *.key
 *.pub
