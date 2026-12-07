@@ -1,0 +1,4 @@
+- name: Restart postgres
+  ansible.builtin.systemd:
+    name: postgresql
+    state: restarted

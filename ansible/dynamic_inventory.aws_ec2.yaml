@@ -1,0 +1,19 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - eu-north-1
+
+keyed_groups:
+- key: tags.Role
+  separator: ""
+
+filters:
+  instance-state-name: running
+  tag:Role:
+    - consul
+    - database
+    - web
+    - application
+
+compose:
+  ansible_host: private_ip_address

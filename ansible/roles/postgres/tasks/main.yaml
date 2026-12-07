@@ -1,0 +1,103 @@
+- name: Install postgres common dependencies
+  ansible.builtin.apt:
+    name: postgresql-common
+    state: present
+    lock_timeout: 300
+    update_cache: true
+
+- name: Install postgres and python dependencies
+  ansible.builtin.apt:
+    name:
+      - postgresql
+      - python3-psycopg2
+    lock_timeout: 300
+    state: present
+
+- name: Ensure postgres is running
+  ansible.builtin.systemd:
+    name: postgresql
+    enabled: true
+    state: started
+
+- name: Configure postges listen address
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_alter_system:
+    param: listen_addresses
+    value: '*'
+  notify:
+    - Restart postgres
+
+- name: Configure postgres listen port
+  ansible.builtin.lineinfile:
+    path: /etc/postgresql/18/main/postgresql.conf
+    regexp: '^#?port\s*='
+    line: "port = {{ postgres_listen_port }}"
+    state: present
+  notify:
+    - Restart postgres
+
+- name: Restart postgres
+  ansible.builtin.meta: flush_handlers
+
+- name: Create application database
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: "{{ postgres_app_db }}"
+    state: present
+
+- name: Create application user
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    login_db: "{{ postgres_app_db }}"
+    name: "{{ postgres_app_db_user }}"
+    password: "{{ postgres_app_db_password }}"
+    state: present
+
+- name: Grant application user public scema usage
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_privs:
+    login_db: "{{ postgres_app_db }}"
+    type: schema
+    objs: public
+    privs: ALL
+    role: "{{ postgres_app_db_user }}"
+    state: present
+
+- name: Configure application user database privileges
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_privs:
+    login_db: "{{ postgres_app_db }}"
+    type: database
+    privs: ALL
+    role: "{{ postgres_app_db_user }}"
+    state: present
+
+- name: Allow local connection as application user
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_pg_hba:
+    dest: /etc/postgresql/18/main/pg_hba.conf
+    contype: local
+    users: "{{ postgres_app_db_user }}"
+    method: "scram-sha-256"
+  notify:
+    - Restart postgres
+
+- name: Allow application servers to connect to the database
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_pg_hba:
+    dest: /etc/postgresql/18/main/pg_hba.conf
+    contype: host
+    address: "{{ item }}"
+    databases: "{{ postgres_app_db }}"
+    users: "{{ postgres_app_db_user }}"
+    method: "scram-sha-256"
+  loop: "{{ postgres_allowed_clients }}"
+  notify:
+    - Restart postgres
