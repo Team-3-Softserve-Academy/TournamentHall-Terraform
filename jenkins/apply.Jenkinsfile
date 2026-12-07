@@ -20,6 +20,7 @@ pipeline {
             steps {
                 dir(params.STACK) {
                     sh 'terraform init -input=false -var-file="$VAR_FILE"'
+                    sh 'terraform workspace select -or-create "$ENVIRONMENT"'
                     sh 'terraform plan -input=false -var-file="$VAR_FILE" -out=tfplan'
                 }
             }
