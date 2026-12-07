@@ -8,7 +8,6 @@ pipeline {
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['dev'], description: 'Environment to apply')
         choice(name: 'STACK', choices: ['terraform/env_setup'], description: 'Terraform folder to apply')
-        booleanParam(name: 'TEST', defaultValue: true, description: 'run plan only for testing')
     }
 
     environment {
@@ -26,8 +25,13 @@ pipeline {
             }
         }
 
+        stage('Approve') {
+            steps {
+                input message: "Apply ${params.ENVIRONMENT} in ${params.STACK}?", ok: 'Apply'
+            }
+        }
+
         stage('Apply') {
-            when { expression { !params.TEST } }
             steps {
                 dir(params.STACK) {
                     sh 'terraform apply -input=false tfplan'

@@ -8,7 +8,6 @@ pipeline {
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['dev'], description: 'Environment to DESTROY')
         choice(name: 'STACK', choices: ['terraform/env_setup'], description: 'Terraform folder to DESTROY')
-        booleanParam(name: 'TEST', defaultValue: true, description: 'run plan only for testing')
         string(name: 'CONFIRM', description: 'Type the environment name again to confirm')
     }
 
@@ -40,14 +39,12 @@ pipeline {
         }
 
         stage('Approve') {
-            when { expression { !params.TEST } }
             steps {
                 input message: "Destroy ${params.ENVIRONMENT} in ${params.STACK}?", ok: 'Destroy'
             }
         }
 
         stage('Destroy') {
-            when { expression { !params.TEST } }
             steps {
                 dir(params.STACK) {
                     sh 'terraform apply -input=false tfplan'
