@@ -1,24 +1,25 @@
-- name: Setup consul server
+- name: Setup consul servers
   become: true
   hosts: consul
   roles:
     - consul_server
 
-- name: Setup nginx server
+- name: Setup nginx servers
   become: true
   hosts: web
   roles:
     - consul_client
     - nginx
 
-- name: Setup database server
+- name: Setup database servers
   become: true
   hosts: database
   roles:
+    - garage
     - consul_client
     - postgres
 
-- name: Setup application servers
+- name: Setup application serverss
   become: true
   hosts: application
   roles:
