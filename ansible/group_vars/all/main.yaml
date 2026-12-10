@@ -22,3 +22,7 @@ application_db_password: "{{ postgres_app_db_password }}"
 application_garage_default_access_key: "{{ garage_default_access_key }}"
 application_garage_default_secret_key: "{{ garage_default_secret_key }}"
 application_garage_default_bucket: "{{ garage_default_bucket }}"
+
+datadog_api_key: "{{ vault_datadog_api_key }}"
+datadog_site: datadoghq.eu
+datadog_env: dev
