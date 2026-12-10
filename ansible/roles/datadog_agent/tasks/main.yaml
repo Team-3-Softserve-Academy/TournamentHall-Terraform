@@ -1,0 +1,45 @@
+- name: Install gnupg
+  ansible.builtin.apt:
+    name: gnupg
+    state: present
+    lock_timeout: 300
+    update_cache: true
+
+- name: Download datadog signing key
+  ansible.builtin.get_url:
+    url: https://keys.datadoghq.com/DATADOG_APT_KEY_CURRENT.public
+    dest: /usr/share/keyrings/datadog-key.public
+    mode: '0644'
+
+- name: Create datadog keyring
+  ansible.builtin.command:
+    cmd: gpg --batch --dearmor -o /usr/share/keyrings/datadog-archive-keyring.gpg /usr/share/keyrings/datadog-key.public
+    creates: /usr/share/keyrings/datadog-archive-keyring.gpg
+
+- name: Add datadog apt repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/datadog-archive-keyring.gpg] https://apt.datadoghq.com/ stable 7"
+    filename: datadog
+    state: present
+
+- name: Install datadog agent
+  ansible.builtin.apt:
+    name: datadog-agent
+    state: present
+    lock_timeout: 300
+    update_cache: true
+
+- name: Deploy datadog agent configuration
+  ansible.builtin.template:
+    src: datadog.yaml.j2
+    dest: /etc/datadog-agent/datadog.yaml
+    owner: dd-agent
+    group: dd-agent
+    mode: '0640'
+  notify: Restart datadog agent
+
+- name: Ensure datadog agent is running
+  ansible.builtin.systemd_service:
+    name: datadog-agent
+    enabled: true
+    state: started
