@@ -1,0 +1,14 @@
+service_port: 5432
+consul_client_service_name: "database"
+
+postgres_listen_port: 5432
+postgres_app_db: "tournament_hall"
+postgres_app_db_user: "nobleman"
+postgres_app_db_password: "{{ vault_postgres_app_db_password }}"
+postgres_allowed_clients:
+  - "10.128.16.0/24"
+  - "10.128.17.0/24"
+
+garage_default_access_key: "{{ vault_garage_default_access_key }}"
+garage_default_secret_key: "{{ vault_garage_default_secret_key }}"
+garage_default_bucket: "photo-bucket"

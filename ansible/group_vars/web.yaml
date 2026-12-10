@@ -1,2 +1,0 @@
-service_port: 443
-consul_client_service_name: web
