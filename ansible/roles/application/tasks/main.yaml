@@ -93,3 +93,10 @@
   notify:
     - Reload systemd
     - Restart application
+
+- name: Ensure application service is enabled and started
+  ansible.builtin.systemd_service:
+    name: "{{ application_name }}.service"
+    enabled: true
+    state: started
+    daemon_reload: true
