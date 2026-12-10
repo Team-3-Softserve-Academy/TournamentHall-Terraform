@@ -11,17 +11,17 @@ data "aws_iam_policy_document" "ec2_assume_role" {
   }
 }
 
-resource "aws_iam_role" "ssm" {
-  name               = "ssm-iam-role"
+resource "aws_iam_role" "ec2_ssm" {
+  name               = "ec2-ssm-role"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
 }
 
-resource "aws_iam_instance_profile" "ssm" {
-  name = "ssm-instance-profile"
-  role = aws_iam_role.ssm.name
+resource "aws_iam_instance_profile" "ec2_ssm" {
+  name = "ec2-ssm-instance-profile"
+  role = aws_iam_role.ec2_ssm.name
 }
 
-resource "aws_iam_role_policy_attachment" "ssm_managed_instance_core" {
-  role       = aws_iam_role.ssm.name
+resource "aws_iam_role_policy_attachment" "ec2_ssm_managed_instance_core" {
+  role       = aws_iam_role.ec2_ssm.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }

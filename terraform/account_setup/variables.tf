@@ -1,14 +1,9 @@
 variable "aws_region" {
-  description = "AWS region"
+  description = "AWS region where the S3 bucket will be created"
   type        = string
 }
 
 variable "bucket_name" {
-  description = "S3 bucket name"
-  type        = string
-}
-
-variable "group_name" {
-  description = "IAM group name"
+  description = "Name of the S3 bucket"
   type        = string
 }
