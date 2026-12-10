@@ -3,10 +3,9 @@ resource "aws_instance" "web" {
 
   ami                  = var.web_instance_ami_id
   instance_type        = "t3.small"
-  iam_instance_profile = local.ssm_instance_profile
+  iam_instance_profile = aws_iam_instance_profile.ec2_ssm.name
 
-  availability_zone = var.availability_zone
-  subnet_id         = aws_subnet.frontend[count.index].id
+  subnet_id = aws_subnet.frontend[count.index].id
 
   vpc_security_group_ids = [
     aws_security_group.web.id,
@@ -31,10 +30,9 @@ resource "aws_instance" "application" {
 
   ami                  = var.app_instance_ami_id
   instance_type        = "t3.small"
-  iam_instance_profile = local.ssm_instance_profile
+  iam_instance_profile = aws_iam_instance_profile.ec2_ssm.name
 
-  availability_zone = var.availability_zone
-  subnet_id         = aws_subnet.backend[count.index].id
+  subnet_id = aws_subnet.backend[count.index].id
 
   vpc_security_group_ids = [aws_security_group.internal.id]
 
@@ -49,10 +47,9 @@ resource "aws_instance" "database" {
 
   ami                  = var.database_instance_ami_id
   instance_type        = "t3.small"
-  iam_instance_profile = local.ssm_instance_profile
+  iam_instance_profile = aws_iam_instance_profile.ec2_ssm.name
 
-  availability_zone = var.availability_zone
-  subnet_id         = aws_subnet.database[count.index].id
+  subnet_id = aws_subnet.database[count.index].id
 
   vpc_security_group_ids = [aws_security_group.internal.id]
 
@@ -67,11 +64,10 @@ resource "aws_instance" "consul" {
 
   ami                  = var.consul_instance_ami_id
   instance_type        = "t3.small"
-  iam_instance_profile = local.ssm_instance_profile
+  iam_instance_profile = aws_iam_instance_profile.ec2_ssm.name
 
-  subnet_id         = aws_subnet.consul[count.index].id
-  private_ip        = var.consul_server_ips[count.index]
-  availability_zone = var.availability_zone
+  subnet_id  = aws_subnet.consul[count.index].id
+  private_ip = var.consul_server_ips[count.index]
 
   vpc_security_group_ids = [aws_security_group.internal.id]
 

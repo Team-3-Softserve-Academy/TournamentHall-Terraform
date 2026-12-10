@@ -1,12 +1,8 @@
-module "ssm_instance_profile" {
-  source = "../modules/ssm"
-}
-
 module "env_setup_dev" {
   source = "../modules/env_setup"
 
-  environment       = var.environment
-  availability_zone = var.availability_zone
+  environment        = var.environment
+  availability_zones = var.availability_zones
 
   vpc_cidr = "10.128.0.0/16"
 
@@ -22,8 +18,6 @@ module "env_setup_dev" {
   app_instance_ami_id      = var.app_instance_ami_id
   database_instance_ami_id = var.database_instance_ami_id
   consul_instance_ami_id   = var.consul_instance_ami_id
-  ssm_instance_profile     = module.ssm_instance_profile.instance_profile_name
-
 
   frontend_subnets = [
     "10.128.1.0/24",

@@ -8,9 +8,9 @@ variable "environment" {
   type        = string
 }
 
-variable "availability_zone" {
-  description = "Availability zone where resources will be deployed"
-  type        = string
+variable "availability_zones" {
+  description = "Availability zones where resources will be deployed"
+  type        = list(string)
 }
 
 variable "web_eip_allocation_ids" {
